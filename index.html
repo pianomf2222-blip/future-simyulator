@@ -75,6 +75,22 @@ body{background:linear-gradient(145deg,#e8f1f7,#f8f1e6);min-height:100vh}.wrap{m
 #storyScreen .card{max-width:920px;margin:auto} #storyScreen .vn-stage{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/9;height:auto;min-height:210px;background:#dceee0;border-radius:18px 18px 0 0;margin-bottom:0} #storyScreen .vn-stage>.anime-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;filter:brightness(.86)} .vn-cast{position:absolute;inset:12% 5% 0;display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none} .vn-cast img{width:35%;height:88%;object-fit:cover;object-position:top;border-radius:18px 18px 0 0;border:3px solid #ffffffb0;box-shadow:0 8px 28px #0005;transition:opacity .25s,transform .25s;opacity:.55} .vn-cast img.speaking{opacity:1;transform:translateY(-5px)} .vn-location{position:absolute;top:12px;left:12px;background:#183c31dd;color:white;padding:6px 12px;border-radius:8px;font-size:13px} #storyScreen .dialogue{position:relative;display:block;background:#173b31;color:#fff;border-radius:0 0 18px 18px;padding:18px 20px;min-height:150px;margin:0 0 14px;box-shadow:0 8px 20px #244c3322} #storyScreen .dialogue #storyAvatar{display:none!important} #storyScreen #speaker{display:inline-block;background:#dceee0;color:#244b35;padding:5px 16px;border-radius:8px;font-size:15px} #storyScreen .scene-text{color:#fff;line-height:1.8;min-height:3.5em;margin:10px 0;white-space:pre-wrap} #storyScreen #dialogNext{display:block;margin-left:auto;background:#e5f3e8;color:#244b35;border:0} #storyScreen #dialogNext.hidden{display:none} #storyScreen #previousChoice{display:none} #storyScreen #sceneTitle{font-size:1.1rem;margin:8px 0} #storyScreen .option{background:#fff;border:1px solid #a9cdb1;border-radius:12px;margin:8px 0;padding:12px} #storyScreen .option:has(input:checked){background:#dceee0;border-color:#518c62} @media(max-width:540px){#storyScreen .vn-stage{min-height:180px}.vn-cast img{width:39%}#storyScreen .dialogue{padding:13px;min-height:140px}}
 
 .vn-cast img{opacity:1!important;border:0!important;box-shadow:none!important;object-fit:contain!important;border-radius:0!important;transition:transform .25s,filter .25s}.vn-cast img.thinking{transform:translateY(5px) rotate(-3deg);filter:brightness(.9)}.vn-cast img.surprise{animation:hop .35s ease}.vn-cast img.speaking{transform:translateY(-4px)}@keyframes hop{50%{transform:translateY(-14px)}}@media(prefers-reduced-motion:reduce){.vn-cast img{animation:none!important;transition:none!important}}
+
+#sceneArt .visual-cue{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fffef3ef;color:#244b35;border-radius:12px;padding:8px 14px;font-size:14px;max-width:90%;text-align:center;box-shadow:0 2px 12px #0003;z-index:4}
+#sceneArt .vn-cast img{transition:transform .3s,filter .3s;}
+#sceneArt[data-mood="worry"] #vnHero{transform:translateY(10px) rotate(-5deg);filter:brightness(.86)}
+#sceneArt[data-mood="think"] #vnHero{transform:translateY(3px) rotate(-3deg)}
+#sceneArt[data-mood="exam"] #vnHero{transform:scale(.95);animation:tense .6s ease}
+#sceneArt[data-mood="surprise"] #vnHero{animation:hop .4s ease}
+#sceneArt[data-mood="relief"] #vnHero{filter:brightness(1.12);transform:translateY(-5px)}
+#sceneArt[data-mood="resolve"] #vnHero{transform:translateY(-8px) scale(1.03)}
+#sceneArt[data-mood="listen"] #vnHero{transform:rotate(2deg)}
+#sceneArt[data-mood="work"] #vnHero{transform:translateY(3px) scale(.97)}
+#sceneArt .vn-cast img.active-person{filter:brightness(1.06)}
+#sceneArt .vn-cast img:not(.active-person){filter:brightness(.9)}
+#sceneArt .visual-cue[hidden]{display:none}
+@keyframes tense{25%,75%{transform:translateX(-2px) scale(.95)}50%{transform:translateX(2px) scale(.95)}}
+@media(prefers-reduced-motion:reduce){#sceneArt img{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -122,7 +138,6 @@ body{background:linear-gradient(145deg,#e8f1f7,#f8f1e6);min-height:100vh}.wrap{m
   <div class="result-banner">未来は一つに決まっていません。</div><div id="resultContent"></div>
   <div class="buttons no-print">
    <button class="secondary" type="button" id="restart">最初からやり直す</button>
-   <button class="secondary" type="button" id="printResult">選択の記録を印刷する</button>
   </div>
  </div>
 </section>
@@ -232,11 +247,45 @@ S(6,p=>p.age+9,'人生の転機',5,p=>[N(eventFor(16,['知人から小さな事�
 S(6,p=>p.age+9,'大切にしたい生活',5,p=>[H('以前は「'+p.lifeTop+'」を大切にしたいと思っていた。今はどうだろう。')],[O('今も大切にしたい',H('これからも大切にしていこう。')),O('別の価値観も大切になった',H('今の生活を踏まえて考え直そう。')),O('まだ決められない',H('これからも考えていこう。'))]),
 S(6,p=>p.age+10,'10年後の自分',5,p=>[N('私は今'+(p.age+10)+'歳。'),...data.choices.filter(c=>[6,7,9,10,13,14,16].includes(c.sceneIndex)).map(c=>N(c.scene+'：'+c.option)),H('選んだことも、予想していなかったこともあった。'),N('これは未来の一例。別の選択や出来事があれば、違う展開もあり得る。'),H('これからの人生も続いていく。')])];
 chapters.push(...future);
+
+// Narrative continuity: use earlier choices and a consistent age timeline.
+const gradAge=p=>p.age+(3-p.grade)+(p.age===14+p.grade?1:0);
+const yearAt=(p,n)=>Math.min(p.age+10,gradAge(p)+n);
+const F=t=>L('友人',t);
+const choiceIs=(i,n)=>last(i)?.index===n;
+let schoolName=()=>state.school==='専門学校'?'専門学校':'大学・短大';
+let setting=()=>state.route==='進学'?schoolName():state.route==='就職'?'職場':'進路を探す生活';
+let laterSetting=()=>state.work||setting();
+const wrapLines=(i,fn)=>{const old=chapters[i].lines;chapters[i].lines=p=>fn(p,old(p));};
+chapters[4].lines=p=>[N('ホームルームが終わり、友人と教室を出た。'),F('さっきの話、ちょっと考えちゃったな。卒業したらどうなるんだろう。'),H('まだ分からないけど、少しずつ考えてみよう。'),N(p.grade===3?'数か月後、卒業後の進路を考える時期になった。':'時が経ち、高校3年生になった。')];
+chapters[5].year=p=>Math.max(p.age,gradAge(p)-1);
+[6,7,8].forEach(i=>chapters[i].year=p=>gradAge(p));
+chapters[5].lines=p=>[N('進路希望調査が配られた。放課後、担任が声をかけてきた。'),T('最近はどうですか。卒業後のこと、何か考えていますか？'),H(choiceIs(3,0)?'今の活動は続けたいけど、その先はまだ迷っています。':choiceIs(3,1)?'新しいことにも興味が出てきました。':choiceIs(3,3)?'少しずつ進路を調べています。':'自分に合う進路を考えているところです。'),T('気になることがあれば、一緒に考えましょう。')];
+chapters[6].lines=p=>[N('進路希望を提出する日が近づいた。'),H('自分が大切にしたいのは「'+p.lifeTop+'」。進路を考えるときにも参考にしたいな。'),T('今の段階で、どんな道を考えていますか？')];
+wrapLines(7,(p,a)=>[N(choiceIs(6,0)?'進学先の資料を集め、担任と相談した。':choiceIs(6,1)?'求人票を見ながら、働く場所を考えた。':'進学と就職の情報を比べ、もう一度考えた。'),...a.slice(1)]);
+chapters[8].lines=p=>[N(state.route==='進学'?'入試を経て、'+schoolName()+'に進むことになった。':state.route==='就職'?'就職試験を経て、春から働くことになった。':'卒業後も相談先を利用しながら進路を探すことにした。'),N('卒業式の日、教室で担任と最後の話をした。'),T('これからも、自分のペースで歩んでください。'),H('先生、ありがとうございました。'),N('春、新しい生活が始まった。')];
+chapters[9].year=p=>yearAt(p,1);
+chapters[9].lines=p=>{const pool=state.route==='進学'?['授業で知り合った友人から地域活動に誘われた','実習の仲間から勉強会を紹介された']:state.route==='就職'?['職場の先輩から研修に誘われた','同僚から地域の催しを紹介された']:['相談窓口で体験講座を紹介された','知人から地域活動に誘われた'];if(choiceIs(5,0))pool.push('高校の担任から卒業生の交流会を紹介された');const e=eventFor(9,pool)[0];return [N(state.route==='進学'?schoolName()+'に入学し、授業や新しい人間関係にも少しずつ慣れてきた。':state.route==='就職'?'働き始めてからしばらく経ち、仕事の流れが少しずつ分かってきた。':'卒業後、相談窓口や講座を利用しながら進路を探していた。'),N('そんなある日、'+e+'。'),L('誘ってくれた人','よかったら一緒にどうですか？ 無理にとは言いませんよ。'),H('予定にはなかったけど、どうしよう。')];};
+chapters[10].year=p=>Math.max(20,yearAt(p,1));
+wrapLines(10,(p,a)=>[N(choiceIs(9,0)?'あの活動に参加してから、しばらく経った。':choiceIs(9,1)?'あの誘いについて考えながら、日々の生活を送っていた。':'あの誘いは断り、その後も自分の生活を続けていた。'),...a]);
+chapters[11].year=chapters[10].year;
+chapters[11].lines=p=>choiceIs(10,2)?[N('式には参加せず、普段の生活を送っていた。ある日、新しい活動の案内を見かけた。'),H('少し気になるけど、今の生活との両立も考えたい。')]:[N(choiceIs(10,0)?'式の会場で、友人との話が続いた。':'友人からメッセージの返信が届いた。'),H(state.route==='進学'?'今は'+schoolName()+'で勉強してるよ。':state.route==='就職'?'今は働いてるよ。':'今は自分に合う進路を探してるよ。'),F('そうなんだ。私も最近、新しいことに興味が出てきてさ。'),H('どんなことだろう。')];
+chapters[11].options=()=>choiceIs(10,2)?[O('案内を詳しく読む',N('活動の内容や日程を調べた。')),O('今の生活を優先する',H('今回は見送ろう。')),O('後で問い合わせる',N('問い合わせ先を控えた。'))]:[O('詳しく話を聞く',F('今まで知らなかったことを学ぶのが面白くてね。'),H('そういう道もあるんだな。')),O('今の生活を優先する',H('話せてよかった。自分も今の生活を大切にするよ。')),O('また話す機会を作る',F('いいね。また連絡しよう。'))];
+chapters[12].year=p=>Math.max(chapters[11].year(p)+1,yearAt(p,3));
+chapters[12].lines=p=>{const pool=state.route==='就職'?['担当業務の予定が急に変わった','仕事で思うような結果が出なかった']:state.route==='進学'?['グループ課題が思うように進まなかった','予定していた活動が中止になった']:['参加予定の講座が中止になった','進路探しが思うように進まなかった'];return [N(state.route==='進学'?'学びが進み、専門的な授業や演習に取り組むようになった。':state.route==='就職'?'仕事に慣れ、新しい役割も任されるようになった。':'進路を探しながら、新しい経験を重ねていた。'),N('そんな中、'+eventFor(12,pool)[0]+'。'),H('どうしよう。予定通りにはいかないな。')];};
+chapters[13].year=p=>Math.max(chapters[12].year(p),yearAt(p,4));
+wrapLines(13,(p,a)=>[N(choiceIs(12,0)?'別の方法を試しながら、今後の方向についても考えるようになった。':choiceIs(12,1)?'相談したことをきっかけに、今後の方向も考えてみた。':'少し休んでから、今後の方向を改めて考えた。'),...a]);
+chapters[14].year=p=>Math.max(chapters[13].year(p),p.age+7);
+wrapLines(14,(p,a)=>[N('それから時が経ち、'+laterSetting()+'での日々を過ごしていた。'),...a]);
+wrapLines(15,(p,a)=>[N('先日の出来事を振り返っていると、高校時代のことがふと頭に浮かんだ。'),...a]);
+wrapLines(16,(p,a)=>[N('さらに時が経ち、生活の中で今後の方向を考える機会が訪れた。'),...a]);
+wrapLines(17,(p,a)=>[N(choiceIs(16,0)?'新しい可能性について調べながら、生活を振り返った。':choiceIs(16,1)?'今の生活を続けながら、自分の大切にしたいことを考えた。':'周囲と話した後、自分の気持ちを整理した。'),...a]);
+
 function typeLine(who,txt){$('speaker').textContent=who;$('sceneText').textContent=txt;$('sceneText').style.whiteSpace='pre-line';$('storyAvatar').classList.toggle('hidden',who!=='自分'||avatarHidden||avatar<0);$('vnHero').classList.toggle('hidden',avatarHidden||avatar<0||who!=='自分'||sceneIndex>5);$('vnHero').classList.toggle('thinking',/考え|どう|思い出|だろう/.test(txt));$('vnHero').classList.toggle('surprise',/予想外|思いがけ|急に/.test(txt));$('vnPartner').classList.toggle('hidden',who!=='友人'||avatarHidden||avatar<0||sceneIndex>5);}
 function advanceDialog(){const line=dialog[dialogIndex++];if(!line)return;typeLine(...line);if(dialogIndex===dialog.length){$('dialogNext').classList.add('hidden');if(activeScene.options){for(const id of ['options','choicePrompt','chooseNext'])$(id).classList.remove('hidden');}else $(sceneIndex===chapters.length-1?'showResult':'nextScene').classList.remove('hidden');}}
 $('dialogNext').onclick=advanceDialog;
 function renderScene(){activeScene={...chapters[sceneIndex]};if(typeof activeScene.options==="function")activeScene.options=activeScene.options();paintAvatar();$('sceneAge').textContent='第'+(activeScene.chapter||1)+'章 ｜ '+(activeScene.year?activeScene.year(data.profile):data.profile.age)+'歳';$('sceneCount').textContent=(sceneIndex+1)+' / '+chapters.length;$('progressBar').style.width=((sceneIndex+1)/chapters.length*100)+'%';$('sceneTitle').textContent=activeScene.title;$('vnLocation').textContent=activeScene.title;$('sceneArt').querySelector('.anime-art').src=artwork[activeScene.art];if(avatar>=0){$('vnHero').src=portraits[avatar];$('vnPartner').src=portraits[(avatar+5)%portraits.length];}$('previousChoice').textContent='';$('options').replaceChildren();(activeScene.options||[]).forEach((o,i)=>{const l=document.createElement('label'),r=document.createElement('input'),sp=document.createElement('span');l.className='option';r.type='radio';r.name='sceneChoice';r.value=i;r.onchange=()=>$('chooseNext').disabled=false;sp.textContent=String.fromCharCode(65+i)+'：'+o[0];l.append(r,sp);$('options').append(l);});for(const id of ['feedback','nextScene','showResult','options','choicePrompt','chooseNext','scenePersonal'])$(id).classList.add('hidden');$('chooseNext').disabled=true;$('backToProfile').classList.toggle('hidden',sceneIndex!==0);$('dialogNext').classList.remove('hidden');dialog=activeScene.lines(data.profile);dialogIndex=0;advanceDialog();}
-function choose(){const r=document.querySelector('input[name=sceneChoice]:checked');if(!r)return;const i=Number(r.value),o=activeScene.options[i];if(sceneIndex===7){state.route=o[0].includes('目指す')?'進学':o[0].includes('就職')?'就職':'未定';state.school=o[0].includes('大学')?'大学・短大':'専門学校';}data.choices.push({sceneIndex,scene:activeScene.title,index:i,option:o[0],effect:o[1]});for(const id of ['options','choicePrompt','chooseNext'])$(id).classList.add('hidden');activeScene.options=null;dialog=o[2]||[['自分',o[1]]];dialogIndex=0;$('dialogNext').classList.remove('hidden');advanceDialog();}
+function choose(){const r=document.querySelector('input[name=sceneChoice]:checked');if(!r)return;const i=Number(r.value),o=activeScene.options[i];if(sceneIndex===7){state.route=o[0].includes('目指す')?'進学':o[0].includes('就職')?'就職':'未定';state.school=o[0].includes('大学')?'大学・短大':'専門学校';}if(sceneIndex===13){state.work=state.route==='進学'?(i===0?'新しい職場':i===1?'新たな学びの場':'進路を考える生活'):state.route==='就職'?'職場':'進路を探す生活';}data.choices.push({sceneIndex,scene:activeScene.title,index:i,option:o[0],effect:o[1]});for(const id of ['options','choicePrompt','chooseNext'])$(id).classList.add('hidden');activeScene.options=null;dialog=o[2]||[['自分',o[1]]];dialogIndex=0;$('dialogNext').classList.remove('hidden');advanceDialog();}
 function resultParagraph(){const root=$('resultContent');root.replaceChildren();const add=(h,t)=>{const d=document.createElement('div');d.className='confirm-row';const title=document.createElement('strong');title.textContent=h;d.append(title,document.createTextNode(t));root.append(d);};const p=data.profile;add('過去の自分',p.hsreason.join('／')+'。経験：'+p.experience.join('／'));add('現在の価値観',p.lifeTop+'／'+p.actionTop);add('予想外の出来事',data.events.filter(Boolean).map(e=>e[0]).join('。'));for(const c of data.choices)add(c.scene,c.option+' → '+c.effect);add('未来を広げる5つの視点','好奇心（調べる）・持続性（続ける）・柔軟性（方法を変える）・楽観性（可能性を考える）・冒険心（不確かなことに取り組む）。自分の選択と関係する視点はありますか？ 能力評価ではありません。');add('もう一つの未来','誘いを受ける場合も断る場合も、別の機会や困難が生じ得ます。今回の物語は未来の予測ではありません。');add('振り返り','高校選択や経験について見方は変わりましたか？ 予想外の出来事について何を感じましたか？');}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function show(screen){
@@ -305,7 +354,167 @@ $("restart").addEventListener("click",()=>{
  data.profile={};data.choices=[];avatar=-1;avatarGender=null;avatarHidden=false;sceneIndex=0;show("titleScreen");
 });
 
-$("printResult").addEventListener("click",()=>window.print());
+
+// Dialogue expansion: keep the existing scene indices and branching.
+const P=t=>L('先輩・相談相手',t);
+chapters[5].options=[O('「進路が決まらなくて、相談したいです」',H('進学と就職、どちらが自分に合うか分からないんです。'),T('どんな生活を大切にしたいですか？'),H('自分が大切にしたいのは「'+''+'」…というより、生活と学びの両方を考えたいです。'),T('では、学ぶ内容と費用、働き方を一緒に比べましょう。'),H('まず資料を見てみます。')),O('「まず自分で調べてみます」',H('学校や求人の資料を見てから考えたいです。'),T('分かりました。気になる点があれば聞いてくださいね。'),N('放課後、募集要項と求人票を見比べた。'),H('学ぶ内容だけでなく、費用や通学時間も違うんだ。')),O('「今の活動をもう少し続けたいです」',H('今は目の前の活動に集中したいです。'),T('それも大切ですね。進路希望の提出日だけ確認しておきましょう。'),H('はい。少しずつ考える時間も作ります。'))];
+chapters[5].options[0][2][2]=H('まだうまく言葉にできませんが、生活と学びの両方を考えたいです。');
+const oldPrep=chapters[7].options;
+chapters[7].options=()=>oldPrep().map(o=>{let label=o[0];if(label.includes('大学')||label.includes('専門'))return O(label,N('募集要項を読み、志望理由をまとめた。試験当日、面接室に入った。'),L('面接官','本校を志望した理由を聞かせてください。'),H('これまでの経験を踏まえて、新しい分野も学びたいと考えました。'),L('面接官','入学後、どのようなことに取り組みたいですか？'),H('授業を通して興味のあることを探し、実践にも取り組みたいです。'),N('面接が終わり、結果を待つことになった。'));if(label.includes('就職'))return O(label,N('職場見学を経て、就職試験の日を迎えた。'),L('採用担当','高校生活で印象に残っている経験を教えてください。'),H('高校での経験を振り返りながら、自分にできることを増やしたいと思っています。'),L('採用担当','仕事で分からないことがあったらどうしますか？'),H('まず確認し、必要なら周囲に質問します。'),N('面接を終え、結果を待った。'));return O(label,H('まだ決めきれないので、もう少し調べたいです。'),T('卒業後も相談できる窓口を確認しましょう。'),H('生活費や今後の予定も考えておきます。'));});
+chapters[9].options=[O('「面白そうですね。参加してみたいです」',H('初めてですが、参加してみたいです。'),L('誘ってくれた人','では当日、受付で待ち合わせましょう。'),N('当日、会場で初対面の人と同じ班になった。'),L('参加者','私は初参加です。どんなことに興味がありますか？'),H('まだ探しているところです。皆さんの話も聞きたいです。'),L('参加者','私もです。一緒にやってみましょう。')),O('「どんな活動ですか？ 詳しく教えてください」',H('時間や費用はどのくらいですか？'),L('誘ってくれた人','半日ほどです。詳しい条件は案内にあります。'),H('予定を確認してから返事しますね。')),O('「誘ってくれてありがとう。今回は見送ります」',H('今は別の予定があるので、今回は遠慮します。'),L('誘ってくれた人','分かりました。また機会があれば声をかけますね。'))];
+chapters[12].options=[O('「別のやり方を試してみよう」',H('何が原因だったか、まず整理しよう。'),N('予定表を見直し、できる作業と難しい作業を分けた。'),P('全部を一度に進めなくてもいいんじゃない？'),H('まずできる部分から試してみるよ。'),N('一部は進んだが、まだ課題も残った。')),O('「少し相談してもいいですか？」',H('予定が崩れて、何から手をつければいいか分からなくなりました。'),P('一番困っているのは、時間が足りないこと？ それとも方法が分からないこと？'),H('何を優先するか決められていないんです。'),P('では、今日必要なことと後でできることを分けてみよう。'),H('まず一つずつ整理してみます。'),N('相談を終え、次に取り組むことをメモした。')),O('「今日は少し休んでから考えよう」',H('焦って決めるより、一度落ち着きたい。'),N('予定を見直し、必要な連絡を済ませて休む時間を確保した。'),H('明日、改めて何ができるか考えよう。'))];
+chapters[16].options=[O('「まず詳しい条件を知りたい」',H('時間や費用はどれくらい必要ですか？'),P('条件を一緒に確認してみましょう。すぐ決める必要はありません。'),H('今の生活と両立できるか考えます。')),O('「今の生活を続けたい」',H('今は大切にしたい生活があるので、今回は見送ります。'),P('分かりました。必要になったらまた考えましょう。')),O('「一緒に考えてもらえませんか？」',H('新しい道も気になりますが、今の生活を変えるのは迷います。'),P('何を変えたくて、何を守りたいのか分けてみたら？'),H('大切にしたいことと、必要な準備を整理してみます。'))];
+// Preserve route-setting labels at scene 7; other options can be spoken lines.
+const speech={1:['この高校を選んでよかったな。','別の高校だったらどうなっていたんだろう。','入学前とは考え方が変わったな。','別の高校の方がよかったかもしれない。','まだよく分からないな。'],6:['「進学を考えています」','「就職を考えています」','「もう少し考える時間がほしいです」'],10:['「式に行ってみよう」','「式には行かないけど、友人に連絡しよう」','「今回は普段通り過ごそう」'],15:['以前とは違う意味もあるかもしれない。','当時の考えは今も変わらない。','まだ分からないな。']};
+for(const [k,labels] of Object.entries(speech))chapters[k].options.forEach((o,i)=>o[0]=labels[i]);
+const oldResult=resultParagraph;
+resultParagraph=function(){oldResult();const root=$('resultContent'),p=data.profile;const add=(h,t)=>{const d=document.createElement('div');d.className='confirm-row';const b=document.createElement('strong');b.textContent=h;d.append(b,document.createTextNode(t));return d;};const routeText=state.route==='進学'?schoolName()+'で学ぶ道':state.route==='就職'?'働きながら経験を積む道':'進路を探しながら歩む道';const action=choiceIs(12,0)?'方法を工夫しながら':choiceIs(12,1)?'周囲に相談しながら':'休息を取り、自分のペースを考えながら';const futureText=choiceIs(16,0)?'新たな機会を調べていく':choiceIs(16,1)?'今の生活を大切にしていく':'周囲と相談しながら次の道を考える';root.prepend(add('あなたの未来の一例',p.age+'歳のあなたは「'+p.lifeTop+'」を大切にしたいと考えていました。今回の物語では、'+routeText+'を選び、'+action+'、'+futureText+'人生を歩みました。もしかすると、今回のような方向へ進むこともあるかもしれません。これは予測ではなく、別の未来もあり得ます。'));const rules=[['好奇心',[[5,1],[9,1],[11,0],[16,0]],'気になることを調べたり質問したりする'],['持続性',[[3,0],[12,0],[13,0]],'課題に取り組み続ける'],['柔軟性',[[12,0],[12,1],[14,1],[15,0]],'方法や見方を変えてみる'],['楽観性',[[15,0],[16,0]],'別の可能性に目を向ける'],['冒険心',[[3,1],[9,0],[14,1]],'結果が分からないことにも取り組む']];const header=add('計画的偶発性理論：５つの視点','今回の選択に見られた行動例を表示します。心理尺度・能力診断ではなく、該当しないことも欠点ではありません。');root.append(header);for(const [name,pairs,tip] of rules){const hits=data.choices.filter(c=>pairs.some(([s,i])=>c.sceneIndex===s&&c.index===i));root.append(add(name,hits.length?'今回の行動例：'+hits.map(c=>c.scene+'「'+c.option+'」').join('／')+'。今後のヒント：'+tip+'。':'今回の選択からは明確な例を確認できませんでした。今後のヒント：'+tip+'。'));}};
+
+// Contextual episode pools. Semantic option indices remain stable for feedback.
+const schools={univ:['経営学を学ぶ大学','情報学を学ぶ大学','教育学を学ぶ大学','地域政策を学ぶ大学','心理学を学ぶ大学','短期大学（生活・ビジネス分野）'],voc:['情報処理の専門学校','観光の専門学校','デザインの専門学校','医療事務の専門学校','自動車整備の専門学校']};
+const jobs=['小売店','製造会社','物流会社','ホテル','ITサポート会社','食品会社'];
+let world={};
+const originalConfirm=$('confirmStart').onclick;
+$('confirmStart').addEventListener('click',()=>{},false);
+const originalRender=renderScene;
+renderScene=function(){if(sceneIndex===0){world={univ:pick(schools.univ),voc:pick(schools.voc),job:pick(jobs)};}originalRender();};
+const oldChoose=choose;
+// Existing click listener invokes the original choose; set context before it runs.
+$('chooseNext').addEventListener('click',()=>{const r=document.querySelector('input[name=sceneChoice]:checked');if(!r)return;const i=Number(r.value),o=activeScene.options[i];if(sceneIndex===7){world.destination=o[0].includes('大学')?world.univ:o[0].includes('専門')?world.voc:o[0].includes('就職')?world.job:'進路を探す生活';}if(sceneIndex===13){world.later=state.route==='進学'?(i===0?pick(jobs):i===1?'新たな学びの場':'進路を考える生活'):state.route==='就職'?(i===1?'新しい仕事を検討する生活':world.job):'進路を探す生活';}},true);
+schoolName=()=>world.destination||state.school||'進学先';
+setting=()=>world.destination||'進路を探す生活';
+laterSetting=()=>world.later||setting();
+const prepBase=chapters[7].options;
+chapters[7].options=()=>prepBase().map(o=>{let d=o[0].includes('大学')?world.univ:o[0].includes('専門')?world.voc:o[0].includes('就職')?world.job:'';if(!d)return o;let lines=o[2].slice();lines.unshift(N(d+'の資料を読み、準備を進めた。'));return O(o[0]+'（'+d+'）',...lines);});
+wrapLines(8,(p,a)=>[N(state.route==='就職'?'就職試験を経て、'+world.job+'で働くことになった。':a[0][1]),...a.slice(1)]);
+// Each episode includes distinct dialogue, three meaningful responses, and follow-up.
+const E=(who,topic,ask,yes,question,answer,no)=>({who,topic,ask,yes,question,answer,no});
+const studyEvents=[E('友人','地域のお祭りの運営','受付を手伝う人を探してるんだけど、一緒にどう？','受付で来場者に案内する役を担当した。','何時から集合するの？','午前中だけでも助かるよ。','今週は課題があるから難しいな。'),E('先輩','学内の研究発表会','発表の資料づくりを手伝ってくれない？','先輩と図表を作り、発表の練習を見学した。','どんなテーマの発表ですか？','地域の暮らしについて調べているんだ。','今回は授業を優先します。'),E('友人','留学生との交流会','日本語で話す交流会があるんだ。行ってみない？','参加者と互いの学校生活について話した。','外国語が得意じゃなくても大丈夫？','日本語で話す時間もあるよ。','今日は予定が合わないんだ。'),E('先生','実習先の見学','希望者向けの見学があります。興味はありますか？','現場の担当者に一日の仕事について質問した。','見学では何を体験できますか？','現場の説明を聞いて質問できます。','今回は見送ります。')];
+const workEvents=[E('先輩','新人向けの研修','来月、別の部署の研修があるけど参加する？','研修で別部署の仕事の流れを学んだ。','今の担当業務と両立できますか？','勤務の調整を上司に相談できるよ。','今は担当業務に集中したいです。'),E('同僚','地域の清掃活動','休日に近所の清掃をするんだけど、どう？','地域の人と作業し、暮らしについて話した。','どのくらい時間がかかるの？','朝の一時間くらいだよ。','休日は休む時間にしたいな。'),E('上司','業務改善の打合せ','若手の意見も聞きたいんだ。参加できる？','打合せで作業の困りごとを伝えた。','事前に何を準備すればいいですか？','普段気づいたことを一つ持ってきて。','今回は準備が難しいです。'),E('同僚','資格の勉強会','仕事の後に資格の勉強をしてるんだ。一緒にどう？','問題を解き、分からない箇所を教え合った。','どんな資格を勉強してるの？','仕事に関係する基礎資格だよ。','今は別のことに時間を使いたいな。')];
+const searchEvents=[E('相談員','職業体験講座','半日の体験講座があります。参加しますか？','講座で作業を体験し、担当者に質問した。','どんな作業をするんですか？','資料整理や簡単な実習です。','今回は見送ります。'),E('知人','地域の交流会','近所で交流会があるよ。来てみない？','地域の人と仕事や暮らしについて話した。','どんな人が集まるの？','学生や働いている人など様々だよ。','今日は予定があるんだ。')];
+let getEpisode=()=>world.episode||(world.episode=pick(pools200[state.route]||pools200.未定));
+chapters[9].lines=p=>{let e=getEpisode();data.events[9]=[e.topic+'への誘い'];return [N(setting()+'での新生活にも少し慣れた頃。'),L(e.who,e.ask),H('予定にはなかったけど、どうしよう。')];};
+chapters[9].options=()=>{let e=getEpisode();return [O('「'+pick(['興味があります。参加してみたいです。','初めてですが、やってみます。'])+'」',H('参加してみたいです。'),L(e.who,'ありがとう。詳しい予定を送るね。'),N(e.yes),H(pick(['知らなかったこともあったな。','思っていたのとは少し違ったな。']))),O('「'+e.question+'」',H(e.question),L(e.who,e.answer),H('予定を確認してから返事します。')),O('「'+e.no+'」',H(e.no),L(e.who,'分かった。また機会があればね。'))];};
+const difficulties={進学:[['共同課題の締切が早まった','班の友人','分担を見直さないと間に合わないね。','担当する資料を減らして分担を調整する','どこまでできたか班で確認する'],['実習で何度も手順を間違えた','実習担当の先生','どの手順で迷いましたか？','手順を一つずつ練習する','実演をもう一度お願いする'],['希望した活動の募集が終了した','先輩','別の募集もあるけど、どうする？','別の活動を探す','次回の募集時期を聞く']],就職:[['担当商品の納品が遅れた','上司','今日の予定を組み直す必要があるね。','先にできる作業を進める','優先順位を上司に確認する'],['新しい業務でミスが続いた','先輩','どの作業が難しかった？','確認表を作って試す','先輩に作業を見てもらう'],['勤務予定が急に変わった','同僚','予定の調整が必要だね。','交代できる日を整理する','担当者に事情を相談する']],未定:[['希望した講座が中止になった','相談員','別の日程も探せますよ。','別の講座を調べる','相談員に候補を聞く'],['応募した仕事の選考に通らなかった','相談員','次の応募について考えましょうか。','応募書類を見直す','面接の練習をお願いする']]};
+let getDifficulty=()=>contextualDifficulty();
+chapters[12].lines=p=>{let d=getDifficulty();data.events[12]=[d[0]];return [N('さらに時が経ち、'+setting()+'での生活を続けていた。'),N(d[0]+'。'),L(d[1],d[2]),H('どう対応しよう。')];};
+chapters[12].options=()=>{let d=getDifficulty();return [O(d[3],H(d[3]+'ことにしよう。'),N('できる部分から取り組んだ。'),L(d[1],pick(['少し進んだね。残りも確認しよう。','まだ課題はあるけど、次の手を考えよう。']))),O(d[4],H('少し相談してもいいですか？'),L(d[1],d[2]),H(d[4]+'ことから始めたいです。'),L(d[1],'では一緒に確認しましょう。')),O('必要な連絡をして、少し休む',H('焦って決めず、一度整理したいです。'),L(d[1],'分かった。次に確認する時間を決めよう。'),N('必要な連絡を済ませ、休息を取った。'))];};
+wrapLines(13,(p,a)=>[N(getDifficulty()[0]+'経験を経て、今後の方向について考える時期になった。'),...a.slice(1)]);
+wrapLines(14,(p,a)=>[N('数年が経ち、'+laterSetting()+'での日々を過ごしていた。'),...a.slice(1)]);
+const baseResult2=resultParagraph;
+resultParagraph=function(){baseResult2();const root=$('resultContent');const d=document.createElement('div');d.className='confirm-row';const b=document.createElement('strong');b.textContent='今回の人生で出会った場面';d.append(b,document.createTextNode('卒業後：'+setting()+'。思いがけない機会：'+getEpisode().topic+'。直面した出来事：'+getDifficulty()[0]+'。その後：'+laterSetting()+'。'));root.insertBefore(d,root.children[1]||null);};
+
+// Expanded contextual combinations; each run retains its selected world.
+const topics200=['地域の交流会','防災講習会','図書館の展示会','商店街の催し','地域の清掃活動','子ども向け学習会','写真展','文化祭の公開企画','スポーツ交流会','福祉施設の交流企画','環境学習会','食文化の紹介会','観光案内の体験会','公開講座','ものづくり体験会','地域の歴史を学ぶ会','国際交流会','読書会','健康づくりの催し','地域の作品展'];
+const tasks200=[['受付','参加者の名前を確認する','受付の手順を教えてもらえますか？'],['案内','会場までの道順を説明する','案内図はありますか？'],['資料準備','配布資料を人数分そろえる','資料は何部必要ですか？'],['会場設営','机や椅子を配置する','会場の配置図はありますか？'],['記録','活動の内容をメモにまとめる','記録する項目は決まっていますか？'],['広報','告知文の下書きを作る','誰に向けた告知ですか？'],['進行補助','開始時刻や進行を確認する','当日の進行表はありますか？'],['片付け','備品を確認して元の場所に戻す','片付けの担当範囲はどこですか？'],['参加者対応','参加者の質問を担当者につなぐ','分からない質問は誰に聞けばいいですか？'],['振り返り','参加者の感想を整理する','感想はどんな形式で集めますか？']];
+const buildEvents=(who)=>topics200.flatMap(topic=>tasks200.map(([role,task,q])=>E(who,topic+'の'+role,'今度、'+topic+'があるんです。'+role+'を手伝ってもらえませんか？','当日、担当者に手順を聞き、'+task+'役を経験した。',q,'担当者と一緒に確認できます。無理のない範囲でお願いします。','今回は予定が合わないので、見送ります。')));
+const pools200={進学:buildEvents('学校で知り合った友人'),就職:buildEvents('職場の同僚'),未定:buildEvents('地域の知人')};
+for(const [key,pool] of Object.entries(pools200)){if(pool.length!==200||new Set(pool.map(e=>e.topic)).size!==200)throw Error('episode count '+key);}
+const problems200=[['予定より準備時間が短くなった','残り時間に合わせて作業を分ける','優先する作業を確認する'],['必要な資料が見つからない','手元の資料から整理する','資料の保管場所を尋ねる'],['担当者との認識が違っていた','自分の理解を書き出す','担当範囲を確認する'],['説明が相手に伝わらなかった','説明を短く組み直す','分かりにくかった点を尋ねる'],['作業に予想以上の時間がかかった','手順を小さく分ける','時間配分を相談する'],['途中で条件が変更された','変更点を一覧にする','新しい条件を確認する'],['協力者が急に休んだ','残った作業を整理する','分担を相談する'],['初めての作業で迷った','手順を一つずつ試す','見本を見せてもらう'],['確認漏れが見つかった','確認表を作る','確認方法を教えてもらう'],['意見がまとまらなかった','意見の共通点を整理する','話し合いの時間を設ける']];
+const makeDifficulties=who=>topics200.flatMap(topic=>problems200.map(([problem,a,b])=>[topic+'の準備中、'+problem,who,'どう進めるか、一緒に確認しましょう。',a,b]));
+const difficultyPools200={進学:makeDifficulties('活動仲間'),就職:makeDifficulties('活動仲間'),未定:makeDifficulties('活動仲間')};
+for(const pool of Object.values(difficultyPools200))if(pool.length!==200||new Set(pool.map(d=>d[0])).size!==200)throw Error('difficulty count');
+// Use the same activity after participation, otherwise a newly encountered activity.
+function contextualDifficulty(){if(world.difficulty)return world.difficulty;let pool=difficultyPools200[state.route]||difficultyPools200.未定;let topic=topics200.find(t=>getEpisode().topic.startsWith(t+'の'));if(choiceIs(9,0)){pool=pool.filter(d=>d[0].startsWith(topic+'の'));}return world.difficulty=pick(pool);}
+chapters[12].lines=p=>{let d=getDifficulty();data.events[12]=[d[0]];return [N('さらに時が経ち、'+setting()+'での生活を続けていた。'),N(choiceIs(9,0)?'以前参加した活動と同じ種類の企画に、再び関わる機会があった。':'以前の誘いとは別に、地域の企画を手伝う機会があった。'),N(d[0]+'。'),L(d[1],d[2]),H('どう対応しよう。')];};
+const fieldsU=['経営学','経済学','情報学','教育学','地域政策','心理学','社会学','文学','法学','国際関係','観光学','環境学','農学','工学','数学','物理学','化学','生物学','福祉学','健康科学'];
+const fieldsV=['情報処理','観光','デザイン','医療事務','自動車整備','調理','製菓','美容','介護福祉','建築','映像制作','音響','写真','経理','ホテルサービス','動物ケア','服飾','園芸','電気技術','機械技術'];
+const industries=['小売','製造','物流','宿泊','ITサポート','食品製造','印刷','建設','設備管理','自動車販売','農産物加工','清掃サービス','旅行サービス','通信サービス','出版','家具製造','衣料品販売','事務代行','広告制作','卸売'];
+const locations=['地元の市街地','地元の郊外','隣の市','県内の別の市','県庁所在地','近隣県の市街地','近隣県の郊外','地方都市','大都市の中心部','大都市の郊外'];
+schools.univ=fieldsU.flatMap(f=>locations.map(l=>l+'にある'+f+'を学ぶ大学'));
+schools.voc=fieldsV.flatMap(f=>locations.map(l=>l+'にある'+f+'の専門学校'));
+jobs.splice(0,jobs.length,...industries.flatMap(f=>locations.map(l=>l+'にある'+f+'の会社')));
+const turnTopics=['学び直しの講座','地域活動の運営','新しい仕事の情報','引っ越し先の情報','資格取得の講座','趣味の教室','公開講座','交流会','家計の見直し講座','健康づくりの教室','オンライン学習会','職業相談会','ボランティア説明会','生活設計の相談会','創業相談会','文化活動の募集','スポーツ教室','地域の勉強会','語学講座','ものづくり講座'];
+const turnSources=['友人からの連絡','知人との会話','地域の掲示板','図書館の案内','公共施設の広報','地域の情報誌','相談窓口の案内','講座の紹介記事','地域の交流会','広報メール'];
+const turnPool=turnTopics.flatMap(t=>turnSources.map(s=>[t,s]));
+chapters[16].lines=p=>{let e=world.turn||(world.turn=pick(turnPool));data.events[16]=[e[1]+'を通して'+e[0]+'を知った'];return [N('さらに時が経ち、'+laterSetting()+'で過ごしていた。'),N(data.events[16][0]+'。'),H('今の生活と両立できるだろうか。')];};
+chapters[16].options=()=>{let e=world.turn||(world.turn=pick(turnPool));return [O('「'+e[0]+'の条件を調べてみよう」',H('時間や費用を確認したいな。'),N('案内を読み、今の生活と比較した。')),O('「今は'+e[0]+'を見送ろう」',H('今の生活を優先したい。'),N('必要になったときに調べ直すことにした。')),O('「'+e[0]+'について相談したい」',H('気になる情報を見つけたんだけど、どう思う？'),L('知人','今の生活で大切にしたいことと比べてみたら？'),H('時間や費用も含めて考えてみるよ。'))];};
+
+// Quality revision: keep stable scene indices and context for the entire run.
+const schoolActivities={経営学:'商品の企画',経済学:'地域の消費動向の調査',情報学:'アプリの試作',教育学:'学習支援の教材作り',地域政策:'地域交通の調査',心理学:'質問紙の設計',社会学:'地域の聞き取り調査',文学:'作品の読解発表',法学:'事例の検討',国際関係:'国際交流の企画',観光学:'観光案内の作成',環境学:'環境データの整理',農学:'栽培記録の分析',工学:'試作品の設計',数学:'データの数理分析',物理学:'測定実験',化学:'実験記録の整理',生物学:'生物の観察記録',福祉学:'生活支援の事例検討',健康科学:'健康習慣の調査'};
+const vocationalTasks=['プログラムの動作確認','旅行プランの作成','ポスターの制作','模擬受付の練習','点検手順の確認','調理の段取り','菓子の試作','接客の練習','介助の模擬実習','図面の作成','映像の編集','音響機材の確認','撮影の準備','帳簿の確認','宿泊客への案内','動物の世話の記録','衣服の試作','植物の管理','配線の模擬実習','機械の点検'];
+const jobTasks=['売場の案内','製品の検品','配送予定の確認','宿泊客への案内','問い合わせの対応','食品の包装確認','印刷物の確認','現場の資材確認','設備の点検記録','車両の案内','加工品の確認','清掃手順の確認','旅行日程の確認','通信契約の案内','原稿の確認','家具の仕上げ確認','衣料品の陳列','書類の整理','広告案の作成','商品の出荷確認'];
+const taskFor=()=>state.route==='進学'?(state.school==='専門学校'?vocationalTasks[fieldsV.findIndex(f=>world.destination.includes(f))]:schoolActivities[fieldsU.find(f=>world.destination.includes(f))])||'課題の整理':state.route==='就職'?jobTasks[industries.findIndex(f=>world.destination.includes(f))]||'業務の確認':'職業体験の準備';
+const highPool=[['学校行事','友人','行事の案内を作る人が足りないんだ。手伝える？','案内文を一緒に作る','どんな人に向けた案内なの？'],['検定学習','先生','放課後に練習問題を解く会を開くけど、どう？','練習問題を解く','苦手なところだけでも参加できますか？'],['地域活動','先生','地域の催しで高校生の協力を募集しているよ。','会場で案内を手伝う','どんな役割がありますか？'],['授業の発表','友人','次の発表、一緒に資料を作らない？','発表資料を作る','どこを担当すればいい？'],['部活動の見学','友人','活動の見学に来ない？','活動を見学する','見学だけでもいい？']];
+const high=()=>world.high||(world.high=pick(highPool));
+chapters[4].title='これからの高校生活';chapters[4].chapter=2;chapters[4].year=p=>p.age;
+chapters[4].lines=p=>{let e=high();data.events[4]=[e[0]+'への誘い'];return [N('ホームルームから数日後。高校生活はまだ続いている。'),L(e[1],e[2])];};
+chapters[4].options=()=>{let e=high();return [O('「やってみたいです」',H('やってみたいです。'),L(e[1],'ありがとう。まず予定を確認しよう。'),N(e[3]+'ことになった。')),O('「'+e[4]+'」',H(e[4]),L(e[1],'詳しい内容を確認してから決めても大丈夫だよ。'),N('案内を持ち帰った。')),O('「今回は見送ります」',H('今の予定を優先したいです。'),L(e[1],'分かった。また機会があればね。'))];};
+const prior5=chapters[5].lines;chapters[5].lines=p=>[N(p.grade===3?'卒業が近づいた頃。':'時が経ち、高校3年生になった。'),N(choiceIs(4,0)?high()[0]+'に関わった経験も振り返りながら、進路を考える時期になった。':'日々の学校生活を送りながら、進路を考える時期になった。'),...prior5(p)];
+// Preserve 200 combinations per route, but give the core activity a field-specific context.
+const coreEpisode=()=>{if(world.episode)return world.episode;const task=taskFor(),who=state.route==='進学'?'同じ授業の友人':state.route==='就職'?'職場の先輩':'相談員';const modes=[['共同作業','一緒に取り組んでみませんか？','作業の一部を担当した。','どの部分を担当しますか？','まず見本を確認してから分担しましょう。'],['見学','見学できる機会があります。興味はありますか？','担当者の説明を聞き、作業を見学した。','どんなところを見学できますか？','実際の手順と注意点を説明してもらえます。'],['勉強会','勉強会に参加してみませんか？','参加者と手順を確認し、疑問点を話し合った。','初心者でも参加できますか？','基礎から確認する時間もあります。']];if(Math.random()<0.25)return world.episode=pick(pools200[state.route]||pools200.未定);let m=pick(modes);return world.episode=E(who,task+'の'+m[0],task+'について、'+m[1],m[2],m[3],m[4],'今回は予定を優先します。');};
+getEpisode=coreEpisode;
+const duration=()=>state.school==='専門学校'?2:4;
+const grad= p=>Math.max(p.age,gradAge(p));
+chapters[9].year=p=>grad(p)+1;
+chapters[10].year=p=>Math.max(20,chapters[9].year(p));chapters[11].year=chapters[10].year;
+const currentPlace=p=>state.route==='進学'&&state.school==='専門学校'&&chapters[12].year(p)>=grad(p)+2?world.firstJob:setting();
+chapters[12].year=p=>Math.max(chapters[11].year(p)+1,grad(p)+3);
+chapters[13].year=p=>Math.max(chapters[12].year(p),grad(p)+(state.route==='進学'?duration():4));
+const oldRenderQuality=renderScene;renderScene=function(){oldRenderQuality();if(sceneIndex===0)world.firstJob=pick(jobs);};
+const oldDifficult=getDifficulty;getDifficulty=()=>{if(world.difficulty)return world.difficulty;if(Math.random()<0.25&&topics200.some(t=>getEpisode().topic.startsWith(t+'の')))return oldDifficult();let task=state.route==='進学'&&state.school==='専門学校'?jobTasks[industries.findIndex(f=>world.firstJob.includes(f))]||'業務の確認':taskFor();let d=pick(problems200);return world.difficulty=[task+'の途中で、'+d[0],state.route==='進学'&&state.school!=='専門学校'?'担当教員':state.route==='未定'?'相談員':'先輩','どこから確認すると進められそうですか？',d[1],d[2]];};
+chapters[12].lines=p=>{let d=getDifficulty();data.events[12]=[d[0]];return [N(state.route==='進学'&&state.school==='専門学校'?'2年間の課程を終え、就職活動を経て'+world.firstJob+'で働き始めた。':'その後も'+setting()+'での日々を過ごした。'),N(d[0]+'。'),L(d[1],d[2]),H('まず何から始めよう。')];};
+chapters[13].lines=p=>[N('前の出来事から時間が経ち、今後の方向を考える時期になった。'),H('大切にしたい行動は「'+p.actionTop+'」。今の生活と照らし合わせてみよう。'),L(state.route==='進学'&&state.school!=='専門学校'?'担当教員':'相談相手','これからの生活について、どんな希望がありますか？')];
+const studying=()=>state.route==='進学'&&state.school!=='専門学校';
+chapters[13].options=()=>studying()?[O('「就職に向けて準備したいです」',H('働きながら経験を積みたいです。'),L('担当教員','求人の仕事内容と条件を比べましょう。'),N('応募と面接を経て、働く道に進んだ。')),O('「さらに学びたいです」',H('もっと学びたい分野があります。'),L('担当教員','研究内容や費用も調べてみましょう。'),N('進学に向けて準備を進めた。')),O('「もう少し考えたいです」',H('まだ決めきれません。'),L('担当教員','卒業後の相談先も確認しておきましょう。'))]:[O('「今の生活を続けたいです」',H('今の環境で経験を積みたいです。'),L('相談相手','今の生活で大切にしたいことも確認しましょう。')),O('「別の仕事も調べたいです」',H('仕事内容や条件を比べてみたいです。'),L('相談相手','今の生活を続けながら情報を集めることもできますよ。')),O('「学び直しも考えたいです」',H('働き方や生活に合う講座を探したいです。'),L('相談相手','時間や費用を確認してみましょう。'))];
+laterSetting=()=>studying()?(world.later||setting()):state.route==='進学'?(world.firstJob+'での仕事'):state.route==='就職'?world.job+'での仕事':'進路を探す生活';
+const old14=chapters[14].lines;chapters[14].lines=p=>{let a=old14(p);return [N('数年後、'+laterSetting()+'を続けていた。'),...(choiceIs(4,0)?[H('高校時代に'+high()[0]+'に関わったことも思い出した。')]:[]),...a.slice(1)];};
+resultParagraph=function(){let root=$('resultContent');root.replaceChildren();let p=data.profile;const add=(h,t)=>{let d=document.createElement('div');d.className='confirm-row';let b=document.createElement('strong');b.textContent=h;d.append(b,document.createTextNode(t));root.append(d);};add('① これまでのあなた',p.age+'歳のあなたが回答した高校選択の理由：'+p.hsreason.join('／')+'。経験：'+p.experience.join('／')+'。大切にしたいこと：'+p.lifeTop+'／'+p.actionTop);add('② あなたが体験した未来','卒業後：'+setting()+'。出会った機会：'+getEpisode().topic+'。困難：'+getDifficulty()[0]+'。その後：'+laterSetting()+'。');for(const c of data.choices)add((chapters[c.sceneIndex].year?chapters[c.sceneIndex].year(p):p.age)+'歳｜'+c.scene,c.option+' → '+c.effect);add('③ これまでの経験と未来のつながり','高校選択の理由や経験、価値観と、今回の物語のどの場面に共通点や違いがありましたか？ つながりが見つからなくても構いません。');add('④ これからの可能性を広げる5つの行動','今回選んだ行動を振り返るための視点です。能力や性格を判定するものではありません。');for(const [name,pairs,tip] of [['新しいことに興味を持つ',[[4,1],[5,1],[9,1],[16,0]],'気になることを質問する'],['うまくいかなくても取り組み続ける',[[12,0]],'無理のない範囲で別の手順を試す'],['状況に応じて考え方や行動を変える',[[12,0],[12,1],[14,1]],'状況に合う方法を考える'],['新たな可能性に目を向ける',[[16,0],[13,1]],'知らなかった道を調べる'],['未経験のことにも挑戦する',[[4,0],[9,0]],'条件を確かめて新しい活動に参加する']]){let hits=data.choices.filter(c=>pairs.some(([s,i])=>c.sceneIndex===s&&c.index===i));add(name,(hits.length?'今回の選択：'+hits.map(c=>c.scene+' '+c.option).join('／'):'今回の選択では該当する例はありません。')+'。今後のヒント：'+tip+'。');}add('⑤ これからのあなたの可能性',p.age+'歳のあなたは「'+p.lifeTop+'」を大切にしたいと回答しました。今回の物語では'+setting()+'という道を選び、'+(choiceIs(12,0)?'方法を工夫し':choiceIs(12,1)?'周囲に相談し':'休息を取り')+'ながら生活を送りました。'+(choiceIs(16,0)?'新たな機会を調べる':choiceIs(16,1)?'今の生活を大切にする':'周囲と相談する')+'という選択もしました。今回のような方向へ進む可能性もありますが、これは未来の予測ではありません。あなたは今回の物語をどう捉えますか？');};
+
+// Follow-up dialogue: preserve the original choice indices for feedback.
+let followPending=null, followActive=false;
+const followScenes=new Set([9,12]);
+const memory=()=>world.conversations||(world.conversations={});
+function followOptions(s,i){
+ if(s===4){let e=high(),w=e[1];return i===0?[O('「次に何をすればいい？」',L(w,'まず'+e[3]+'ところから始めよう。')),O('「予定が合うか確認しておきたい」',L(w,'無理のない日程で考えよう。'))]:i===1?[O('「案内をもう少し読んでみる」',L(w,'分からないことがあれば聞いてね。')),O('「今回は参加を保留にする」',L(w,'了解。急がなくていいよ。'))]:[O('「また別の機会があれば教えて」',L(w,'うん、知らせるね。')),O('「声をかけてくれてありがとう」',L(w,'どういたしまして。'))];}
+ if(s===5)return i===0?[O('「学費や生活費が気になります」',T('学校の費用や奨学金、働く場合の条件も比較しましょう。')),O('「自分に合う分野が分かりません」',T('興味のある授業や活動から候補を探してみましょう。'))]:i===1?[O('「学ぶ内容を比較してみよう」',N('学校ごとの授業内容をメモした。')),O('「働き方や生活費も調べよう」',N('求人情報と生活費の目安を確認した。'))]:[O('「活動が落ち着いたら相談しよう」',N('進路相談の日程を確認した。')),O('「少しずつ資料を読もう」',N('帰宅後に進路資料を開いた。'))];
+ if(s===9){let e=getEpisode();return i===0?[O('「また機会があれば教えてください」',L(e.who,'分かりました。また連絡しますね。')),O('「今回はいい経験になりました。ありがとう」',L(e.who,'こちらこそ、ありがとうございました。'))]:i===1?[O('「予定を確認してから返事します」',L(e.who,'分かりました。返事は急がなくて大丈夫です。')),O('「今回は見送ります」',L(e.who,'了解しました。また機会があれば。'))]:[O('「別の日程なら参加できるかもしれません」',L(e.who,'別の日程があればお知らせします。')),O('「声をかけてくださってありがとうございます」',L(e.who,'こちらこそ。'))];}
+ if(s===12){let d=getDifficulty();return i===0?[O('「残っている課題も確認したいです」',L(d[1],'一緒に確認して、次の手順を決めましょう。')),O('「今日はここまでにして、明日見直します」',L(d[1],'分かりました。次に確認する点を残しておきましょう。'))]:i===1?[O('「まず一緒に見てもらえますか？」',L(d[1],'はい。今の状況から確認しましょう。')),O('「教えてもらった方法を自分で試します」',L(d[1],'困ったらまた相談してください。'))]:[O('「明日、状況を確認します」',L(d[1],'了解しました。今日は休んでください。')),O('「次の予定を調整したいです」',L(d[1],'無理のない予定を考えましょう。'))];}
+ let e=world.turn;return i===0?[O('「費用と時間をもう少し調べよう」',N(e[0]+'の条件をメモした。')),O('「今は情報だけ残しておこう」',N('案内を保存した。'))]:i===1?[O('「今の生活で大切なことを整理しよう」',N('今の生活を振り返る時間を取った。')),O('「必要になったらまた調べよう」',N('情報を控えておいた。'))]:[O('「生活への影響を一緒に考えてほしい」',L('知人','時間や費用、今の予定を比べてみよう。')),O('「話を聞いてくれてありがとう」',L('知人','また考えが変わったら話してね。'))];
+}
+const beforeFollowAdvance=advanceDialog;
+advanceDialog=function(){beforeFollowAdvance();if(followPending&&dialogIndex===dialog.length&&!activeScene.options){let {s,i}=followPending;followPending=null;followActive=true;activeScene.options=followOptions(s,i);$('nextScene').classList.add('hidden');$('showResult').classList.add('hidden');$('options').replaceChildren();activeScene.options.forEach((o,j)=>{let l=document.createElement('label'),r=document.createElement('input'),sp=document.createElement('span');l.className='option';r.type='radio';r.name='sceneChoice';r.value=j;r.onchange=()=>$('chooseNext').disabled=false;sp.textContent=String.fromCharCode(65+j)+'：'+o[0];l.append(r,sp);$('options').append(l);});$('chooseNext').disabled=true;for(let id of ['options','choicePrompt','chooseNext'])$(id).classList.remove('hidden');}};
+$('dialogNext').onclick=advanceDialog;
+$('chooseNext').addEventListener('click',e=>{let r=document.querySelector('input[name=sceneChoice]:checked');if(!r)return;let i=Number(r.value);if(followActive){e.stopImmediatePropagation();let o=activeScene.options[i];memory()[sceneIndex]=o[0];let c=last(sceneIndex);if(c)c.effect+=' ／ 追加の会話：'+o[0]+' '+o[1];followActive=false;activeScene.options=null;for(let id of ['options','choicePrompt','chooseNext'])$(id).classList.add('hidden');dialog=[H(o[0].replace(/^「|」$/g,'')),...o[2]];dialogIndex=0;$('dialogNext').classList.remove('hidden');advanceDialog();}else if(followScenes.has(sceneIndex)){followPending={s:sceneIndex,i};}},true);
+const followRender=renderScene;renderScene=function(){followPending=null;followActive=false;followRender();};
+wrapLines(6,(p,a)=>[...(memory()[5]?[N('先日の進路相談や情報収集では、'+memory()[5]+'という考えも持った。')]:[]),...a]);
+wrapLines(10,(p,a)=>[...(memory()[9]?[H('あの誘いの後には、'+memory()[9]+'と伝えたり考えたりした。')]:[]),...a]);
+wrapLines(13,(p,a)=>[...(memory()[12]?[N('前の場面では、'+memory()[12]+'と伝えた。')]:[]),...a]);
+wrapLines(17,(p,a)=>[...(memory()[16]?[H('先ほどは'+memory()[16]+'と考えた。')]:[]),...a]);
+
+
+// Visual direction: embedded art, stable identity, no external image service.
+const cue=document.createElement('div');cue.className='visual-cue';cue.hidden=true;$('sceneArt').append(cue);
+const baseVisualLine=typeLine;
+function visualMood(who,txt){
+ if(/迷って|分からなく|不安|悩|困った|難しい|どうしよう/.test(txt))return ['worry','考えを整理する場面'];
+ if(/合格|安心|ほっと|うれし|嬉し/.test(txt))return ['relief','結果を受け止める場面'];
+ if(/試験|面接|受験|問題を解/.test(txt))return ['exam','試験・面接に向き合う場面'];
+ if(/突然|思いがけ|予想外|急に|久しぶり/.test(txt))return ['surprise','思いがけない出来事'];
+ if(/やってみ|挑戦|取り組みたい|進めたい/.test(txt))return ['resolve','次の行動を選ぶ場面'];
+ if(/調べ|考え|確認|振り返/.test(txt))return ['think','情報や考えを整理する場面'];
+ if(/作業|業務|資料を作|練習|課題/.test(txt))return ['work','活動に取り組む場面'];
+ if(who!=='自分'&&who!=='ナレーション')return ['listen','相手の言葉を聞く場面'];
+ return ['normal',''];
+}
+typeLine=function(who,txt){baseVisualLine(who,txt);const stage=$('sceneArt'),hero=$('vnHero'),partner=$('vnPartner');let [m,label]=visualMood(who,txt);stage.dataset.mood=m;cue.textContent=label;cue.hidden=!label;hero.classList.remove('thinking','surprise');hero.classList.toggle('active-person',who==='自分');partner.classList.toggle('active-person',who!=='自分');
+ // Existing portraits depict high-school age; do not present them as adult sprites.
+ const schoolScene=sceneIndex<=7;hero.classList.toggle('hidden',!schoolScene||avatarHidden||avatar<0);partner.classList.toggle('hidden',!schoolScene||avatarHidden||avatar<0||who!=='友人');
+ if(!schoolScene){cue.textContent=label||activeScene.title;cue.hidden=false;}
+};
+const visualRender=renderScene;renderScene=function(){visualRender();$('sceneArt').dataset.stage=sceneIndex<=7?'school':'later';};
+
+// Classroom edition: display each dialogue phase together, preserving its text and choices.
+const classroomAdvance=advanceDialog;
+advanceDialog=function(){
+ const remaining=dialog.slice(dialogIndex);
+ if(remaining.length>1){
+  const combined=remaining.map(([who,txt])=>who+'：'+txt).join('\n\n');
+  dialog=[...dialog.slice(0,dialogIndex),['ナレーション',combined]];
+ }
+ classroomAdvance();
+};
+$('dialogNext').onclick=advanceDialog;
 </script>
 </body>
 </html>

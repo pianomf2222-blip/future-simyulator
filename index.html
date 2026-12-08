@@ -103,7 +103,29 @@ body{background:linear-gradient(145deg,#e8f1f7,#f8f1e6);min-height:100vh}.wrap{m
 .choice-text {min-width:0; max-width:100%; white-space:normal; word-break:normal; overflow-wrap:anywhere; line-break:strict; text-wrap:pretty;}
 @supports (word-break:auto-phrase) {.choice-text {word-break:auto-phrase;}}
 .choice-text .phrase {display:inline-block; max-width:100%; vertical-align:baseline; overflow-wrap:anywhere;}
-</style><style>body{line-break:strict;word-break:normal;overflow-wrap:anywhere} .scene-text,.confirm-row,.section-intro,.choice-text,h1,h2,h3,p,label,#choicePrompt{line-break:strict;word-break:normal;overflow-wrap:anywhere;text-wrap:pretty} .dialogue-line{display:grid;grid-template-columns:minmax(4em,max-content) minmax(0,1fr);gap:.4em;margin-bottom:1em} .dialogue-line:last-child{margin-bottom:0} .dialogue-line span{min-width:0} @media(max-width:420px){.dialogue-line{grid-template-columns:1fr;gap:.1em}} </style></head>
+</style><style>body{line-break:strict;word-break:normal;overflow-wrap:anywhere} .scene-text,.confirm-row,.section-intro,.choice-text,h1,h2,h3,p,label,#choicePrompt{line-break:strict;word-break:normal;overflow-wrap:anywhere;text-wrap:pretty} .dialogue-line{display:grid;grid-template-columns:minmax(4em,max-content) minmax(0,1fr);gap:.4em;margin-bottom:1em} .dialogue-line:last-child{margin-bottom:0} .dialogue-line span{min-width:0} @media(max-width:420px){.dialogue-line{grid-template-columns:1fr;gap:.1em}} </style>
+<style id="responsive-layout-final">
+@media screen {
+#titleScreen .hero,#transitionScreen .hero{display:grid;isolation:isolate;min-height:0;}
+#titleScreen .hero>.anime-art,#transitionScreen .hero>.anime-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;}
+#titleScreen .hero-copy,#transitionScreen .hero-copy{position:relative;inset:auto;min-width:0;min-height:clamp(300px,48vw,510px);padding:clamp(18px,4vw,40px);gap:clamp(8px,1.5vw,16px);background:linear-gradient(0deg,#10283be6,#10283b65);}
+.hero-copy h1,.hero-copy h2,.hero-copy p{margin:0;max-width:100%;line-height:1.55;text-wrap:balance;}
+.hero-copy h1{font-size:clamp(1.35rem,5.5vw,3.4rem);letter-spacing:.02em;}
+.hero-copy button{max-width:100%;min-height:48px;white-space:normal;}
+main,section,.card,.dialogue>div,.result-group-body,.scene-meta>*{min-width:0;max-width:100%;}
+.scene-meta{flex-wrap:wrap;}.option input{flex-shrink:0;}.buttons button{min-width:0;max-width:100%;}
+img,svg{max-width:100%;} .result-banner{overflow-wrap:anywhere;}
+@supports(word-break:auto-phrase){.hero-copy h1,.hero-copy p,.scene-text,.choice-text,.section-intro,h2,h3,.confirm-row{word-break:auto-phrase;}}
+}
+@media screen and (max-width:600px){
+.wrap{padding:12px 10px 28px;} .card{padding:14px;}
+#titleScreen .hero-copy,#transitionScreen .hero-copy{min-height:0;padding:24px 14px;gap:12px;}
+.hero-copy h1{font-size:clamp(1.25rem,5.5vw,2rem);}.hero-copy p{font-size:.95rem;}.transition h2{font-size:clamp(1.4rem,6vw,2rem);}
+#storyScreen .vn-stage{min-height:0;} .result-group-body{padding:8px 12px 12px;} .result-banner{padding:16px;min-height:0;}
+#profileScreen .profile-page .choices{grid-template-columns:1fr;} .option:hover{transform:none;}
+}
+</style>
+</head>
 <body>
 <div class="wrap">
 <header id="mainHeader" class="hidden">

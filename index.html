@@ -168,9 +168,9 @@ img,svg{max-width:100%;} .result-banner{overflow-wrap:anywhere;}
 <section id="resultScreen" class="hidden">
  <div class="card">
   <span class="pill">全6章｜体験の記録</span>
-  <h2>10年間の体験を振り返ろう</h2>
+  <h2>体験の振り返り</h2>
   <div class="result-banner"><strong>この結果は、あなたの将来を予測したり、適性や能力を判定したりするものではありません。</strong><br>今回の回答や選択を取り入れた架空の物語です。これからの自分について考えるきっかけにしましょう。</div>
-  <p class="section-intro">体験した未来の一例を振り返りましょう。選択に正解・不正解はありません。</p><div id="resultContent"></div>
+  <p class="section-intro">まず①と④を読んで、ワークシート【STEP1】に記入しましょう。選択に正解・不正解はありません。</p><div id="resultContent"></div>
   <div class="buttons no-print">
    <button class="secondary" type="button" id="restart">最初からやり直す</button>
   </div>
@@ -797,14 +797,14 @@ function reasonSpeech(p){
 function experienceSpeech(p){
  const a=reflectionParts(p,'experience',['授業や資格取得に関する学び','委員会活動での出来事','部活動に取り組んだ日々','学校行事での出来事','友人や先生との関わり','新しいことに挑戦した日々','思うようにいかなかった出来事','進路について考えたこと','学校の外で取り組んだ活動']);
  if(!a.length)return p.experience.includes('よく分からない')?'どの経験が今の自分に関係しているか、まだよく分からないな。':'今のところ、特に印象に残っている経験は思い浮かばないな。';
- return a.slice(0,2).join('、')+(a.length>2?'など':'')+'を思い出す。';
+ return '高校生活を振り返ると、'+a.slice(0,2).join('や')+(a.length>2?'など':'')+'を思い出すな。';
 }
 function changeSpeech(p){
  const a=reflectionParts(p,'change',['以前とは考え方や価値観が変わった','新たな興味や関心が生まれた','自分の得意なことや苦手なことに気づいた','将来について考えるきっかけになった','人との関わり方が変わった','普段の行動や生活習慣が変わった','以前から大切にしていたことを改めて意識した']);
  if(!a.length)return p.change.includes('よく分からない')?'どんな変化があったか、まだよく分からないな。':'今のところ、特に変化は感じていないな。';
  return a[0]+(a[0].startsWith('「')?'という気づきもあったな。':'な。');
 }
-function activitySpeech(p){const a=speechParts(p,'activity');return a.length?'今は'+a[0]+'に取り組んでいる。':'今は特に決まった活動はない。';}
+function activitySpeech(p){const a=speechParts(p,'activity');return a.length?a.map(x=>x.startsWith('「')?'今は'+x+'という活動をしている。':x==='アルバイト'?'今はアルバイトをしている。':'今は'+x+'に取り組んでいる。').join(' '):'今は特に決まった活動はない。';}
 const valueNatural={life:['自分の意思で自由に生きたいな。','大切な人と愛し合い、支え合っていきたいな。','充実した毎日を送りたいな。','自分を大切にして、誇りを持って生きたいな。','心穏やかに過ごしたいな。','家族が安心して暮らせるといいな。','幸せを感じながら暮らしたいな。','お互いに信頼できる関係を築きたいな。','よく考えて判断できるようになりたいな。','目標を達成する喜びを感じたいな。','ゆとりのある暮らしを送りたいな。','周りから認められることも大切にしたいな。','誰もが公平に扱われることを大切にしたいな。','美しいものに囲まれて暮らしたいな。','楽しさや喜びを感じながら暮らしたいな。','心の支えや安心感を大切にしたいな。','安全な社会で暮らしたいな。','世界の人々が平和に暮らせることを大切にしたいな。'],action:['責任を持って行動したいな。','意欲的に取り組みたいな。','想像力を働かせたいな。','勇気を持って取り組みたいな。','知識を身につけ、知性を高めたいな。','相手の立場や考えを理解したいな。','自分の考えを持って自立したいな。','筋道を立てて考えたいな。','正直で誠実な自分でありたいな。','人との違いを受け入れたいな。','自分の能力を高め、発揮したいな。','思いやりを持って人に接したいな。','自分の感情や行動を調整したいな。','明るく前向きに過ごしたいな。','粘り強く努力したいな。','礼儀正しく接したいな。','身の回りを清潔に保ちたいな。','決まりや約束を守りたいな。']};
 const valueKeys=Object.fromEntries(['life','action'].map(k=>[k,Array.from(document.querySelectorAll('input[name="'+k+'"]')).map(x=>x.value)]));
 function valueSpeech(v,reason,k='life'){if(!v||v===undecidedValue)return k==='life'?'今は、無理に決めなくてもいいかな。':'どんな行動を大切にしたいかも、今は決めなくていいかな。';return valueNatural[k][valueKeys[k].indexOf(v)]||'「'+v.replace(/^その他：/,'')+'」を大切にしたいな。';}
@@ -860,31 +860,41 @@ resultParagraph=function(){
  const add=(body,h,t)=>{const row=el('div','','confirm-row');row.append(el('strong',h),document.createTextNode(t));body.append(row);};
  const prompt=(body,t)=>body.append(el('p',t,'reflection-question'));
  const event=last(9),episode=event?getEpisode():null;
- const overview=group('history','① 今回体験した未来');
- add(overview,'卒業後',setting()+'。生活環境：'+homeSetting());
+ const overview=group('history','① 体験した未来');
+ add(overview,'卒業後',setting()+'。卒業後は'+homeSetting()+'で生活を始めた。');
  add(overview,(p.age+10)+'歳の生活',endingLife()+'。');
  root.append(el('p','この画面を参考に、ワークシート【STEP1】に自分の言葉で記入しよう','reflection-heading'));
- const past=group('history','② これまでの自分を振り返ろう');
+ const past=group('history','② これまでの自分');
  const reasonParts=speechParts(p,'hsreason');
  const reasonText=reasonParts.length?'高校を選んだ頃は、'+reasonParts.slice(0,3).map(x=>x.startsWith('「')?x+'という理由もあった':x).join('。')+'。'+(reasonParts.length>3?'ほかにも理由があった。':'')+(p.hsreason.includes('特に深く考えていなかった')?'ただ、深く考えて決めたわけではなかった。':'')+(p.hsreason.includes('覚えていない')?'思い出せない部分もある。':''):reasonSpeech(p);
  const experiences=reflectionParts(p,'experience',['授業や資格取得に関する学び','委員会活動での出来事','部活動に取り組んだ日々','学校行事での出来事','友人や先生との関わり','新しいことへの挑戦','思うようにいかなかった出来事','進路について考えたこと','学校の外で取り組んだ活動']);
  const changes=reflectionParts(p,'change',['考え方や価値観が変わった','新たな興味や関心が生まれた','得意なことや苦手なことに気づいた','将来について考えるきっかけになった','人との関わり方が変わった','行動や生活習慣が変わった','以前から大切にしていたことを改めて意識した']);
- const experienceText=experiences.length?'高校生活を振り返ると、'+experiences.slice(0,3).join('や')+(experiences.length>3?'など':'')+'を思い出す。':experienceSpeech(p);
- const changeText=changes.length?'今の自分について振り返ると、'+changes.slice(0,2).map(x=>x.startsWith('「')?x+'という気づきがあった':x).join('。また、')+'。'+(changes.length>2?'ほかにも気づきがあった。':''):changeSpeech(p);
+ const experienceText=experiences.length?'高校生活を振り返ると、'+experiences.slice(0,3).join('、')+(experiences.length>3?'など':'')+'を思い出す。':experienceSpeech(p);
+ const changeText=changes.length?'これまでの生活の中で、'+changes.slice(0,2).map(x=>x.startsWith('「')?x+'という気づきがあった':x).join('。また、')+'。'+(changes.length>2?'ほかにも気づきがあった。':''):changeSpeech(p);
  const resultValue=(v,r,k)=>!v||v===undecidedValue?(k==='life'?'生き方については、今は無理に決めなくてもいい。':'日々の行動についても、今は無理に決めなくてもいい。'):(k==='life'?'これからの生き方では、':'日々の行動では、')+valueSpeech(v,r,k);
- add(past,'高校を選んだ頃の自分',reasonText);
- add(past,'これまでの高校生活',experienceText+'\n'+changeText);
- add(past,'今の自分が大切にしたいこと',resultValue(p.lifeTop,p.lifeReason,'life')+'\n'+resultValue(p.actionTop,p.actionReason,'action'));
+ add(past,'高校を選んだ頃',reasonText);
+ add(past,'高校生活',experienceText+'\n'+changeText);
+ add(past,'今の自分',resultValue(p.lifeTop,p.lifeReason,'life')+'\n'+resultValue(p.actionTop,p.actionReason,'action'));
  prompt(past,'今回の体験を通して、高校を選んだことやこれまでの経験について、何を考えましたか？');
- const future=group('analysis','③ これからの自分について考えよう');
+ const future=group('analysis','③ これからの自分');
  if(event){add(future,'思いがけない出来事',episode.topic+'について話を聞く機会があった。');add(future,'そのときの選択・行動',event.option);add(future,'その後の展開',event.effect||'記録なし');}
  else add(future,'思いがけない出来事','記録なし');
  prompt(future,'この体験から、これからの自分の人生について、何を考えましたか？');
  add(future,'もう一つの可能性','もし別の選択をしていたら、どんな未来が考えられるだろう？');
  root.append(el('p','考えが変わらなかった場合や、よく分からなかった場合も、率直に記入しましょう。振り返りが終わるまで、この画面を閉じないでください。','section-intro'));
- const details=el('details');details.append(el('summary','④ もっと詳しく振り返る'));root.append(details);
+ const details=el('details');details.append(el('summary','④ 体験の詳しい記録'));root.append(details);
  const profile=el('details');profile.append(el('summary','プロフィールの回答を確認する'));details.append(profile);
- for(const [k,label] of [['hsreason','高校選択の理由'],['experience','高校生活での経験'],['change','変化・気づき'],['activity','現在の活動'],['life','生き方・暮らし'],['action','行動・考え方'],['lifeReason','生き方を選んだ理由'],['actionReason','行動を選んだ理由']])add(profile,label,(Array.isArray(p[k])?p[k].join('／'):p[k])||'未回答');
+ for(const [k,label] of [['hsreason','高校選択の理由'],['experience','高校生活での経験'],['change','変化・気づき'],['activity','現在の活動'],['life','生き方・暮らし'],['action','行動・考え方'],['lifeReason','生き方を選んだ理由'],['actionReason','行動を選んだ理由']]){
+  const text={
+   hsreason:(p.hsreason||[]).map(x=>{const t=speechParts({hsreason:[x]},'hsreason')[0];return t?(t.startsWith('「')?t+'という理由もあった。':t+'。'):x==='覚えていない'?'高校を選んだ理由は、今はよく思い出せない。':x==='特に深く考えていなかった'?'高校を選んだ頃は、特に深く考えていなかった。':x;}).join('\n'),
+   experience:(p.experience||[]).map(x=>experienceSpeech({...p,experience:[x]})).join('\n'),
+   change:(p.change||[]).map(x=>changeSpeech({...p,change:[x]})).join('\n'),
+   activity:activitySpeech(p),
+   life:(p.life||[]).map(x=>valueSpeech(x,'','life')).join('\n'),
+   action:(p.action||[]).map(x=>valueSpeech(x,'','action')).join('\n')
+  };
+  add(profile,label,text[k]||(Array.isArray(p[k])?p[k].join('／'):p[k])||'未回答');
+ }
  const history=el('details');history.append(el('summary','全場面の選択履歴'));details.append(history);
  for(const c of data.choices){const ch=chapters[c.sceneIndex];add(history,(ch&&ch.year?ch.year(p):p.age)+'歳｜'+c.scene,c.option+'\n'+c.effect);}
  const actions=el('details');actions.append(el('summary','物語の中で選んだ行動を5つの視点から振り返る'));details.append(actions);
